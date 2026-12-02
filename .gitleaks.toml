@@ -1,0 +1,38 @@
+# gitleaks config for this repo.
+# Uses all default gitleaks rules plus two custom rules for Gmail / Google app passwords.
+
+title = "secure-rag-assistant gitleaks config"
+
+[extend]
+useDefault = true
+
+# Google app passwords are 16 lowercase letters, often shown as 4 groups of 4
+# ("xxxx xxxx xxxx xxxx"). The default rules do not catch them, so two rules
+# look for one assigned to a key that names a password, SMTP, mail, auth,
+# secret or key setting on the same line.
+# 1) Quoted value (", ' or `), 4 groups of 4 with optional single spaces:
+#    `pass: "..."`, `SMTP_PASSWORD = '...'`, `secret = "..."`, `pass: \`...\``.
+# 2) Unquoted value, 16 letters with no spaces (.env and YAML style):
+#    `SMTP_PASSWORD=...`. Spaces are not allowed here, so plain English after a
+#    "password:" label does not match. 16 letters followed by "@" are the start of an
+#    email address (mailto:/Email: lines), never an app password, so they do not match.
+[[rules]]
+id = "gmail-app-password"
+description = "Gmail / Google app password in quotes (16 lowercase letters, optionally in 4 groups of 4)"
+regex = '''(?i:[\w.-]*(?:pass|pwd|smtp|gmail|mail|auth|secret|key)[\w.-]*)["'`]?\s*(?:=>|:=|[:=])\s*["'`]([a-z]{4}\s?[a-z]{4}\s?[a-z]{4}\s?[a-z]{4})["'`]'''
+secretGroup = 1
+keywords = ["pass", "pwd", "smtp", "gmail", "mail", "auth", "secret", "key"]
+tags = ["gmail", "google", "app-password"]
+
+[[rules]]
+id = "gmail-app-password-unquoted"
+description = "Gmail / Google app password without quotes (16 lowercase letters)"
+regex = '''(?i:[\w.-]*(?:pass|pwd|smtp|gmail|mail|auth|secret|key)[\w.-]*)\s*(?:=>|:=|[:=])\s*([a-z]{16})(?:[^@\w]|$)'''
+secretGroup = 1
+keywords = ["pass", "pwd", "smtp", "gmail", "mail", "auth", "secret", "key"]
+tags = ["gmail", "google", "app-password"]
+
+# Build output and dependencies are never committed (see .gitignore).
+[[allowlists]]
+description = "Build output and dependencies"
+paths = ['''(^|/)\.next/''', '''(^|/)node_modules/''']

@@ -1,0 +1,39 @@
+{
+  "name": "secure-rag-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "config:init": "node scripts/ensure-config.mjs",
+    "predev": "node scripts/ensure-config.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/ensure-config.mjs",
+    "build": "next build",
+    "start": "next start",
+    "prelint": "node scripts/ensure-config.mjs",
+    "lint": "eslint .",
+    "typecheck": "node scripts/ensure-config.mjs && tsc --noEmit -p .",
+    "pretest": "node scripts/ensure-config.mjs",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "preindex:build": "node scripts/ensure-config.mjs",
+    "index:build": "node --env-file-if-exists=.env.local scripts/build-index.mjs",
+    "eval": "node eval/run-eval.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "6.0.3"
+  }
+}

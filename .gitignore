@@ -1,0 +1,29 @@
+# Dependencies and build output
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: never commit. Only the placeholder file is tracked.
+.env
+.env.*
+!.env.example
+
+# Your private configuration (copied from config/*.example.ts on first run; see README).
+/config/assistant.ts
+/config/patterns.ts
+/config/prompt.ts
+
+# Eval results (answers and timings of your own runs)
+/eval/results/
+
+# OS and editor files
+.DS_Store
+*.pem
+.vscode/
+.idea/
+
+# Written by `next dev` for coding agents; not part of this project.
+/AGENTS.md

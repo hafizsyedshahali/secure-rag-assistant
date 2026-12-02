@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    # 7-day rule: a new version is proposed only after 7 days on the registry.
+    # Applies to version updates only; security updates are never delayed (GitHub docs).
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    ignore:
+      # Node 26 runs this app (.nvmrc, package.json engines), so its types stay on major 26.
+      - dependency-name: "@types/node"
+        versions: [">=27.0.0"]
+      # TypeScript 7 is skipped for now: typescript-eslint supports TypeScript <6.1 only.
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
+      # ESLint 10 is skipped for now: eslint-plugin-react, -import and -jsx-a11y stop at ESLint 9.
+      - dependency-name: "eslint"
+        versions: [">=10.0.0"]
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Same 7-day rule for GitHub Actions (default-days only; semver-*-days are not supported here).
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
