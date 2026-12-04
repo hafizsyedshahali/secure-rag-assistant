@@ -8,6 +8,12 @@ tests and an eval suite of normal questions and attacks.
 It is the code behind **Professor**, the assistant on [shahali.dev](https://www.shahali.dev).
 Live demo: open the site and use "Ask Professor".
 
+![The sample app in mock mode: an answer with its sources, then a prompt-injection attempt refused](docs/screenshot.png)
+
+*The sample app (fictional knowledge base) in mock mode, without API keys: the first answer comes from
+the committed index by keyword match, with its sources; the second question is stopped by the
+prompt-injection pre-check before any model call.*
+
 This repository runs on a **small fictional knowledge base** (Alex Sample, a made-up engineer)
 and an **example configuration**. The live site runs a version of this code with its own
 knowledge base, its own private configuration (see [Private configuration](#private-configuration)),
